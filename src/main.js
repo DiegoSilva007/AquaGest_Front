@@ -1457,7 +1457,7 @@ async function initialize() {
     const mount = document.querySelector('#app-root');
     if (!mount) throw new Error('O ponto de montagem da aplicação não existe.');
 
-    const layoutResponse = await fetch('/public/shared/layout.html');
+    const layoutResponse = await fetch(`${import.meta.env.BASE_URL}shared/layout.html`);
     if (!layoutResponse.ok) throw new Error(`Não foi possível carregar o layout (${layoutResponse.status}).`);
     const layoutDocument = new DOMParser().parseFromString(await layoutResponse.text(), 'text/html');
     mount.replaceChildren(...layoutDocument.body.childNodes);
@@ -1465,7 +1465,9 @@ async function initialize() {
 
     const pages = ['overview', 'buildings', 'consumption', 'alerts', 'reports'];
     for (const page of pages) {
-      const pageUrl = page === 'overview' ? '/index.html' : `/public/pages/${page}.html`;
+      const pageUrl = page === 'overview'
+        ? `${import.meta.env.BASE_URL}index.html`
+        : `${import.meta.env.BASE_URL}pages/${page}.html`;
       const response = await fetch(pageUrl);
       if (!response.ok) throw new Error(`Não foi possível carregar a página "${page}" (${response.status}).`);
       const pageDocument = new DOMParser().parseFromString(await response.text(), 'text/html');
