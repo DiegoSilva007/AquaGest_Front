@@ -1,0 +1,102 @@
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  font-family: Manrope, sans-serif;
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.logo-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.building-card .building-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.section-icon svg,
+.alert-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.report-water {
+  width: 100px;
+  height: 100px;
+}
+
+.chart > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font-family: Manrope, sans-serif;
+  stroke: none;
+}
+
+.chart > svg text {
+  font-family: Manrope, sans-serif;
+  stroke: none;
+}
+
+.chart > svg [data-chart-tooltip] {
+  cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.chart > svg [data-chart-tooltip]:hover,
+.chart > svg [data-chart-tooltip]:focus-visible {
+  opacity: .78;
+  stroke: var(--brand-dark);
+  stroke-width: 2;
+}
+
+.chart-tooltip {
+  position: fixed;
+  z-index: 100;
+  display: grid;
+  gap: 4px;
+  min-width: 150px;
+  max-width: 230px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 26px #183d4426;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.chart-tooltip strong {
+  font-size: 12px;
+}
+
+.chart-tooltip [data-bind="chart-tooltip-value"] {
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+
+.chart-tooltip [data-bind="chart-tooltip-detail"] {
+  color: var(--muted);
+  font-size: 10px;
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f8c">
+  <meta name="description" content="AquaGest: acompanhe o consumo de água, compare seus prédios e identifique aumentos.">
+  <title>AquaGest | Gestão de água</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/fonts.css">
+  <link rel="stylesheet" href="/src/vanilla.css">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="app-root"></div>
+  <template id="page-content-template">
+<section id="view-alerts" data-view="alerts" hidden>
+              <div class="page-heading">
+                <div>
+                  <div class="eyebrow">AQUAGEST · MONITORAMENTO</div>
+                  <h1 tabindex="-1">Central de alertas</h1>
+                  <p>Identifique mudanças e acompanhe o que precisa de atenção.</p>
+                </div>
+              </div>
+              <div class="alert-summary">
+                <div><span class="section-icon warning"><svg>
+                      <use href="#icon-bell"></use>
+                    </svg></span><strong data-bind="unread-count"></strong><span>alertas pendentes</span></div>
+                <p>Limite atual: aumento superior a <strong data-bind="threshold"></strong>%.<button class="text-btn"
+                    data-action="navigate" data-route="settings">Ajustar limite</button></p>
+              </div>
+              <div class="tabs" role="group" aria-label="Filtrar alertas"><button class="selected" aria-pressed="true"
+                  data-action="alert-filter" data-status="all">Todos<span data-count="all"></span></button><button
+                  aria-pressed="false" data-action="alert-filter" data-status="pending">Pendentes<span
+                    data-count="pending"></span></button><button aria-pressed="false" data-action="alert-filter"
+                  data-status="reviewed">Analisados<span data-count="reviewed"></span></button></div>
+              <div class="alerts-list" data-list="alerts"></div>
+              <div class="empty" data-empty="alerts" hidden></div>
+              <div class="pager" data-pager="alerts"></div>
+            </section>
+  </template>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

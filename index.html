@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f8c">
+  <meta name="description" content="AquaGest: acompanhe o consumo de água, compare seus prédios e identifique aumentos.">
+  <title>AquaGest | Gestão de água</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/vanilla.css">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="app-root"></div>
+  <template id="page-content-template">
+<section id="view-overview" data-view="overview" hidden>
+              <div class="page-heading">
+                <div>
+                  <div class="eyebrow">CUIDAR COMEÇA POR CONHECER</div>
+                  <h1 tabindex="-1">Visão geral</h1>
+                  <p>Um olhar completo sobre a água da sua instituição.</p>
+                </div>
+                <div class="heading-actions"><label class="month-control"><svg>
+                      <use href="#icon-calendar"></use>
+                    </svg><span class="sr-only">Mês exibido</span><select data-month-select></select></label><button
+                    class="btn btn-primary" data-action="new-record"><svg>
+                      <use href="#icon-plus"></use>
+                    </svg>Registrar consumo</button></div>
+              </div>
+              <div class="welcome-strip glass-panel"><span class="welcome-icon"><svg>
+                    <use href="#icon-droplets"></use>
+                  </svg></span>
+                <div><strong>Pequenas escolhas, grandes mudanças.</strong>
+                  <p data-bind="welcome-text"></p>
+                </div><span class="strip-badge"><svg>
+                    <use href="#icon-leaf"></use>
+                  </svg>Consumo consciente</span>
+              </div>
+              <div class="metrics">
+                <section class="metric featured">
+                  <div class="metric-top"><span>Consumo total</span><span class="metric-icon"><svg>
+                        <use href="#icon-droplets"></use>
+                      </svg></span></div>
+                  <div class="metric-value"><span data-metric="total"></span><small>L</small></div>
+                  <div class="metric-footer"><span data-metric="delta"></span><span data-metric="matched"></span></div>
+                </section>
+                <section class="metric">
+                  <div class="metric-top"><span>Economia no período</span><span class="metric-icon"><svg>
+                        <use href="#icon-leaf"></use>
+                      </svg></span></div>
+                  <div class="metric-value"><span data-metric="savings"></span><small>L</small></div>
+                  <div class="metric-footer" data-metric="savings-caption"></div>
+                </section>
+                <section class="metric">
+                  <div class="metric-top"><span>Prédios monitorados</span><span class="metric-icon"><svg>
+                        <use href="#icon-building"></use>
+                      </svg></span></div>
+                  <div class="metric-value" data-metric="buildings"></div>
+                  <div class="metric-footer"><span class="status-dot"></span><span data-metric="recorded"></span></div>
+                </section>
+                <section class="metric">
+                  <div class="metric-top"><span>Alertas pendentes</span><span class="metric-icon"><svg>
+                        <use href="#icon-bell"></use>
+                      </svg></span></div>
+                  <div class="metric-value" data-metric="alerts"></div>
+                  <div class="metric-footer"><button class="text-btn" data-action="navigate" data-route="alerts"><span
+                        data-bind="alerts-caption"></span><svg>
+                        <use href="#icon-right"></use>
+                      </svg></button></div>
+                </section>
+              </div>
+              <div class="dashboard-charts">
+                <section class="panel trend-panel">
+                  <div class="panel-heading">
+                    <div>
+                      <h2>Evolução do consumo</h2>
+                      <p>Acompanhe o ritmo da sua instituição.</p>
+                    </div><span class="chart-legend"><i></i>Consumo total</span>
+                  </div>
+                  <div class="chart" data-chart="trend"></div>
+                  <div class="chart-footer"><svg>
+                      <use href="#icon-info"></use>
+                    </svg>Últimos seis meses com registros · valores em litros</div>
+                </section>
+                <section class="panel goal-panel">
+                  <div class="panel-heading">
+                    <div>
+                      <h2>Dentro da meta</h2>
+                      <p>Um passo de cada vez.</p>
+                    </div><svg>
+                      <use href="#icon-target"></use>
+                    </svg>
+                  </div>
+                  <div class="goal-ring">
+                    <div><span><span data-metric="goal-met"></span><small>/<span data-metric="building-count"></span></small></span>
+                      <p>prédios dentro da meta</p><svg>
+                        <use href="#icon-leaf"></use>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="goal-caption"><span>Meta total do mês</span><strong data-metric="goal"></strong></div><button
+                    class="text-btn" data-action="navigate" data-route="buildings">Acompanhar metas<svg>
+                      <use href="#icon-right"></use>
+                    </svg></button>
+                </section>
+              </div>
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Consumo por prédio</h2>
+                    <p>Compare os resultados de <span class="capitalize" data-bind="month-label"></span>.</p>
+                  </div><button class="text-btn" data-action="navigate" data-route="buildings">Ver todos os prédios<svg>
+                      <use href="#icon-right"></use>
+                    </svg></button>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Prédio</th>
+                        <th>Mês anterior</th>
+                        <th>Consumo atual</th>
+                        <th>Variação</th>
+                        <th>Situação</th>
+                        <th><span class="sr-only">Ações</span></th>
+                      </tr>
+                    </thead>
+                    <tbody data-list="overview-rows"></tbody>
+                  </table>
+                </div>
+                <div class="empty" data-empty="overview" hidden></div>
+                <div class="pager" data-pager="overview"></div>
+              </section>
+              <div class="alert-strip" data-bind-section="first-alert" hidden><span class="alert-icon"><svg>
+                    <use href="#icon-alert"></use>
+                  </svg></span>
+                <div><strong data-bind="first-alert-title"></strong>
+                  <p data-bind="first-alert-text"></p>
+                </div><button class="btn btn-secondary" data-action="navigate" data-route="alerts">Ver alerta<svg>
+                    <use href="#icon-right"></use>
+                  </svg></button>
+              </div>
+            </section>
+  </template>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

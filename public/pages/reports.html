@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f8c">
+  <meta name="description" content="AquaGest: acompanhe o consumo de água, compare seus prédios e identifique aumentos.">
+  <title>AquaGest | Gestão de água</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/fonts.css">
+  <link rel="stylesheet" href="/src/vanilla.css">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="app-root"></div>
+  <template id="page-content-template">
+<section id="view-reports" data-view="reports" hidden>
+              <div class="page-heading">
+                <div>
+                  <div class="eyebrow">AQUAGEST · MONITORAMENTO</div>
+                  <h1 tabindex="-1">Relatórios</h1>
+                  <p>Transforme seus registros em decisões mais conscientes.</p>
+                </div>
+                <div class="heading-actions"><label class="month-control"><svg>
+                      <use href="#icon-calendar"></use>
+                    </svg><span class="sr-only">Mês exibido</span><select data-month-select></select></label><button
+                    class="btn btn-primary" data-action="export"><svg>
+                      <use href="#icon-download"></use>
+                    </svg>Exportar CSV</button></div>
+              </div>
+              <div class="report-summary glass-panel">
+                <div><span class="eyebrow">SEU IMPACTO EM NÚMEROS</span>
+                  <h2 data-bind="report-total"></h2>
+                  <p>consumidos em <span data-bind="month-label"></span></p>
+                </div>
+                <div><span data-bind="report-delta"></span>
+                  <p>Comparação entre <span data-bind="matched"></span> prédios<br>com registros nos dois meses.</p>
+                </div><svg class="report-water">
+                  <use href="#icon-droplets"></use>
+                </svg>
+              </div>
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Onde a água é consumida?</h2>
+                    <p>Distribuição do consumo entre os prédios no período selecionado.</p>
+                  </div>
+                </div>
+                <div class="chart" data-chart="comparison"></div>
+              </section>
+              <section class="panel">
+                <div class="panel-heading">
+                  <div>
+                    <h2>Dados do relatório</h2>
+                    <p>A exportação inclui todos os prédios que correspondem à busca.</p>
+                  </div>
+                  <div class="search"><svg>
+                      <use href="#icon-search"></use>
+                    </svg><input name="search" aria-label="Buscar prédio..." placeholder="Buscar prédio..."><button
+                      data-action="clear-search" aria-label="Limpar busca" hidden><svg>
+                        <use href="#icon-close"></use>
+                      </svg></button></div>
+                </div>
+                <div class="table-scroll">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Prédio</th>
+                        <th>Mês anterior</th>
+                        <th>Consumo atual</th>
+                        <th>Variação</th>
+                        <th>Situação</th>
+                        <th><span class="sr-only">Ações</span></th>
+                      </tr>
+                    </thead>
+                    <tbody data-list="report-rows"></tbody>
+                  </table>
+                </div>
+                <div class="empty" data-empty="reports" hidden></div>
+                <div class="pager" data-pager="reports"></div>
+              </section>
+            </section>
+  </template>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
